@@ -32,4 +32,8 @@ jobs:
           PY
       - name: Run standard library tests when present
         run: |
-          if [ -d tests ]; then python3 -m unittest discover -s tests; fi
+          if [ -d tests ] && [ -n "$(find tests -type f -name 'test*.py' -print -quit)" ]; then
+            python3 -m unittest discover -s tests
+          else
+            echo "No Python unittest files found; language-specific workflows run other tests."
+          fi
