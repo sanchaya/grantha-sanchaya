@@ -1,0 +1,25 @@
+name: Portal checks
+on:
+  pull_request:
+    paths: ['portal/**','tests/portal.test.mjs','.github/workflows/portal.yml']
+  push:
+    branches: [main, 'frontend/portal-foundation']
+    paths: ['portal/**','tests/portal.test.mjs','.github/workflows/portal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/portal.test.mjs
+      - run: node --check portal/app.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grantha-portal-preview
+          path: portal/
+          include-hidden-files: true
